@@ -27,7 +27,7 @@
   </url>
   <url>
     <loc>https://www.emailflow.uk/blog/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.emailflow.uk/case-studies/</loc>
@@ -162,4 +162,6 @@
     <loc>https://www.emailflow.uk/blog/shopify-email-segmentation/</loc>
     <lastmod>2026-11-24</lastmod>
   </url>
+  <url><loc>https://www.emailflow.uk/blog/email-list-value/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://www.emailflow.uk/blog/uk-email-marketing-consent/</loc><lastmod>2026-11-30</lastmod></url>
 </urlset>
