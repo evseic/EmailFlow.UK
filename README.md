@@ -33,6 +33,8 @@ The owner authorised publication of the prepared site changes on 9 November 2026
 
 Keep business location, scope and pricing consistent across visible pages, structured data and llms.txt. Change sitemap lastmod and article modification dates only for meaningful updates. Case-study figures require underlying evidence and appropriate permission; reported attribution must not be presented as proven incremental revenue.
 
+For article revisions, set the editorial `dateModified` in the article JSON-LD, then run `npm run sync:content-dates`. It copies that recorded date into visible English update labels and sitemap `lastmod`; it never inserts the build date. `npm run check:seo` rejects inconsistent article revision dates. Record work and outstanding evidence in `docs/AI-VISIBILITY-30-DAY-PLAN.md` and `docs/AI-VISIBILITY-DAILY-LOG.md` (private, excluded from production).
+
 ## Free guide delivery
 
 The corner guide button is shared across all public pages and follows the document language (English or Arabic). Original guides are `guides/email-automation-en.html` and `guides/email-automation-ar.html`; both can be printed or saved as PDF from the browser. Branded delivery email sources are in `emails/` and are intentionally excluded from the public production build. Local-only email previews are `/__preview/guide-email/en/` and `/__preview/guide-email/ar/`.

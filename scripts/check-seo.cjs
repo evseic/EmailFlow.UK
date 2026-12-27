@@ -25,9 +25,10 @@ for(const url of locations){
  assert.ok(!/<meta name="robots" content="[^"]*noindex/.test(s),`${f}: canonical page accidentally noindexed`);
  assert.ok(s.includes(f.startsWith('uae/ar/') ? '<html lang="ar" dir="rtl">' : '<html lang="en">'),`${f}: document language and direction`);
  assert.ok(s.includes('property="og:site_name" content="EmailFlow"'),`${f}: consistent brand name`);
- if(f.startsWith('uae/')){
+ if(f.startsWith('uae/')||f==='index.html'){
   const alternates=[...s.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
-  assert.deepEqual(alternates.map(m=>m[1]).sort(),['ar-AE','en-AE','x-default'],f+': regional language alternates');
+  const homepage=['index.html','uae/index.html','uae/ar/index.html'].includes(f);
+  assert.deepEqual(alternates.map(m=>m[1]).sort(),homepage?['ar-AE','en-AE','en-GB','x-default']:['ar-AE','en-AE','x-default'],f+': regional language alternates');
   for(const m of alternates){
    const target=fs.readFileSync(path.join(root,new URL(m[2]).pathname.slice(1),'index.html'),'utf8');
    assert.ok(target.includes('href="'+url+'"'),f+': reciprocal alternate '+m[1]);
@@ -40,6 +41,15 @@ for(const url of locations){
  assert.equal(s.match(/rel="canonical" href="([^"]+)"/)?.[1],url,`${f}: canonical`);
  for(const tag of ['name="description"','property="og:image"','name="twitter:image"','max-image-preview:large'])assert.ok(s.includes(tag),`${f}: ${tag}`);
  const schemas=[...s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+ for(const article of schemas.filter(o=>['Article','BlogPosting'].includes(o['@type']))){
+  const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
+  const record=[...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].find(m=>m[1]===url);
+  assert.equal(record?.[2],article.dateModified,`${f}: sitemap date must match recorded article revision; run npm run sync:content-dates`);
+  if(!f.startsWith('uae/ar/')&&article.dateModified!==article.datePublished){
+   const visible=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(article.dateModified+'T00:00:00Z'));
+   assert.ok(s.includes('<span>Updated '+visible+'</span>'),`${f}: visible revision must match JSON-LD; run npm run sync:content-dates`);
+  }
+ }
  const organization=schemas.find(o=>o['@type']==='Organization');
  assert.ok(!/klaviyo/i.test(organization?.description||''),`${f}: agency specializes in Omnisend only`);
  assert.ok(!/href="(?:https:\/\/www\.emailflow\.uk)?\/klaviyo-agency\//.test(s),`${f}: link to retired service`);
