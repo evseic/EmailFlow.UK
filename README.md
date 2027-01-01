@@ -59,3 +59,6 @@ The guide now includes original editorial photos, redrawn figures from existing 
 ### Homepage language parity
 
 The UK, UAE English and UAE Arabic homepages share the same sections and visual components. The Arabic page uses right-to-left text and its localised runtime in assets/home-ar.js. UAE calculators use an indicative AED 3,930 management fee; original case-study figures remain in their reported GBP currency. The home-locales test checks that the shared homepage sections and interactive components remain present.
+
+### Overview video release hold — 1 January 2027
+The original assets/email-marketing-overview.mp4 is retained locally but excluded from the build and all three homepages. At approximately 25 seconds, the graphic labels £37,289 of £89,610 as 44.6%; the ratio is approximately 41.6%. Published-result graphics also need source-report verification. Inspect and correct the video and its audio before restoring it, then add accurate captions and a thumbnail. The homepage parity and public-output checks guard the hold.
